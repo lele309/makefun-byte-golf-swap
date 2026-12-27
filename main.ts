@@ -1,6 +1,7 @@
-let fs=require('fs')
-fs.readdirSync('/input').map(name=>{
-let text=fs.readFileSync('/input/'+name,'utf8')
-let output=text.replace(/([^\n])([^\n])/gu,'$2$1').replace(/([^\n])$/,'$1\n')
-fs.writeFileSync('/output/'+name.replace('.in','.out'),output)
-})
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+
+for (const name of readdirSync("/input")) {
+  const text = readFileSync("/input/" + name, "utf8");
+  const answer = text.split("\n").map(line => line.replace(/([^\n])([^\n])/gu, "$2$1")).join("\n");
+  writeFileSync("/output/" + name.replace(".in", ".out"), answer);
+}
